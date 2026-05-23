@@ -1,0 +1,163 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Billing System
+</h1>
+
+{% if message %}
+
+<div class="alert alert-info">
+
+    {{ message }}
+
+</div>
+
+{% endif %}
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <!-- Customer Details -->
+
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+
+            <label class="form-label">
+
+                Customer Name
+
+            </label>
+
+            <input type="text"
+                   name="customer_name"
+                   class="form-control"
+                   required>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label class="form-label">
+
+                Phone Number
+
+            </label>
+
+            <input type="text"
+                   name="customer_phone"
+                   class="form-control"
+                   required>
+
+        </div>
+
+    </div>
+
+    <!-- Products -->
+
+    {% for product in products %}
+
+    <div class="card mb-3">
+
+        <div class="card-body">
+
+            <h5>
+                {{ product.name }}
+            </h5>
+
+            <p>
+                Price: ₹{{ product.price }}
+            </p>
+
+            <p>
+                Stock: {{ product.quantity }}
+            </p>
+
+            <input type="hidden"
+                   name="product"
+                   value="{{ product.id }}">
+
+            <label>
+
+                Quantity
+
+            </label>
+
+            <input type="number"
+                   name="quantity"
+                   class="form-control"
+                   value="0"
+                   min="0">
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Generate Bill
+
+    </button>
+
+</form>
+
+<!-- Bill Summary -->
+
+{% if bill_items %}
+
+<hr>
+
+<h3>
+    Bill Summary
+</h3>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in bill_items %}
+
+        <tr>
+
+            <td>{{ item.name }}</td>
+
+            <td>{{ item.quantity }}</td>
+
+            <td>₹{{ item.price }}</td>
+
+            <td>₹{{ item.subtotal }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<h4>
+    Total Amount: ₹{{ total }}
+</h4>
+
+{% endif %}
+
+{% endblock %}

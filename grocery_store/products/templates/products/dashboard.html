@@ -1,0 +1,146 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Dashboard
+</h1>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="card bg-primary text-white mb-3">
+
+            <div class="card-body">
+
+                <h5>Total Products</h5>
+
+                <h2>{{ total_products }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-success text-white mb-3">
+
+            <div class="card-body">
+
+                <h5>Total Bills</h5>
+
+                <h2>{{ total_bills }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-warning text-dark mb-3">
+
+            <div class="card-body">
+
+                <h5>Total Sales</h5>
+
+                <h2>₹{{ total_sales }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-danger text-white mb-3">
+
+            <div class="card-body">
+
+                <h5>Low Stock</h5>
+
+                <h2>{{ low_stock }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card mt-4">
+
+    <div class="card-header">
+
+        Product Stock Chart
+
+    </div>
+
+    <div class="card-body">
+
+        <canvas id="stockChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const productNames =
+    JSON.parse('{{ product_names|escapejs }}');
+
+const productQuantities =
+    JSON.parse('{{ product_quantities|escapejs }}');
+
+const ctx =
+    document.getElementById('stockChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: productNames,
+
+        datasets: [{
+
+            label: 'Product Quantity',
+
+            data: productQuantities,
+
+            borderWidth: 1
+
+        }]
+
+    },
+
+    options: {
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+
+{% endblock %}

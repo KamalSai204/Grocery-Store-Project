@@ -1,0 +1,37 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4 text-danger">
+    Delete Product
+</h1>
+
+<p class="fs-5">
+
+    Are you sure you want to delete
+
+    <strong>{{ product.name }}</strong> ?
+
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            class="btn btn-danger">
+
+        Yes Delete
+
+    </button>
+
+    <a href="/"
+       class="btn btn-secondary">
+
+       Cancel
+
+    </a>
+
+</form>
+
+{% endblock %}
